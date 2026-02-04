@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff5f9e, #ffb3c6);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* Floating hearts & balloons */
+    .float {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: #ff2e63;
+      color: white;
+    }
+
+    .no {
+      background: #ffd6e0;
+      color: #333;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .back {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .back:hover {
+      background: rgba(255,255,255,0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts & balloons -->
+  <script>
+    const emojis = ["❤️", "💖", "🎈", "💘"];
+    for (let i = 0; i < 25; i++) {
+      const span = document.createElement("span");
+      span.className = "float";
+      span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (6 + Math.random() * 6) + "s";
+      span.style.fontSize = (18 + Math.random() * 30) + "px";
+      document.body.appendChild(span);
+    }
+  </script>
+
+  <!-- PAGE 1 -->
+  <div class="container" id="page1">
+    <h1>Oluwadamilola, will you be my valentine? 💕</h1>
+    <div class="buttons">
+      <button class="yes" onclick="showYes()">Yes 💖</button>
+      <button class="no" onclick="showNo()">No 😅</button>
+    </div>
+  </div>
+
+  <!-- YES PAGE -->
+  <div class="container hidden" id="yesPage">
+    <div class="back" onclick="goBack()">⬅ Back</div>
+    <h1>Yayy 🎉 she said yes 💖<br>I love you sooo much 😍</h1>
+  </div>
+
+  <!-- NO PAGE -->
+  <div class="container hidden" id="noPage">
+    <div class="back" onclick="goBack()">⬅ Back</div>
+    <h1>
+      I will still be your valentine regardless 😂💖<br>
+      I still love you!!!
+    </h1>
+  </div>
+
+  <script>
+    function showYes() {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("yesPage").classList.remove("hidden");
+    }
+
+    function showNo() {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("noPage").classList.remove("hidden");
+    }
+
+    function goBack() {
+      document.getElementById("yesPage").classList.add("hidden");
+      document.getElementById("noPage").classList.add("hidden");
+      document.getElementById("page1").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
